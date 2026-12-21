@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abismo · Buscaminas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<main id="inicio">
+  <div class="sonar" aria-hidden="true"></div>
+  <h1>Abismo</h1>
+  <p>El buscaminas, a cientos de metros bajo el mar.</p>
+  <div class="panel">
+    <label>Modo
+      <select id="modo">
+        <option value="clasico">Clásico: sin límite</option>
+        <option value="crono">Contrarreloj: el oxígeno se agota</option>
+        <option value="vidas">Supervivencia: 3 vidas</option>
+      </select></label>
+    <label>Dificultad
+      <select id="dif">
+        <option value="facil">Fácil 9×9, 10 minas</option>
+        <option value="medio">Media 16×16, 40 minas</option>
+        <option value="dificil">Difícil 16×30, 99 minas</option>
+        <option value="libre">Personalizada</option>
+      </select></label>
+    <div id="libre" hidden>
+      <label>Filas<input id="f" type="number" min="5" max="30" value="12"></label>
+      <label>Columnas<input id="c" type="number" min="5" max="40" value="12"></label>
+      <label>Minas<input id="m" type="number" min="1" value="20"></label>
+    </div>
+    <button class="primario" data-a="jugar">Sumergirse</button>
+    <button data-a="ajustes">Colores y sonido</button>
+    <button data-a="logros">Récords y logros</button>
+  </div>
+</main>
+
+<section id="juego" hidden>
+  <header>
+    <button data-a="pausa">Pausa</button>
+    <output id="minas" title="Minas sin marcar"></output>
+    <output id="tiempo" title="Tiempo"></output>
+    <output id="vidas" title="Vidas"></output>
+    <button data-a="sonar" id="bsonar" title="Abre una casilla segura (S)"></button>
+    <button data-a="bandera" id="bbandera" aria-pressed="false">🚩 Marcar</button>
+    <button data-a="reiniciar">Reiniciar</button>
+  </header>
+  <div id="marco"><div id="tablero"></div></div>
+  <p class="ayuda">Clic: abrir. Clic derecho o mantener: bandera. Clic en un número: abre vecinas. Teclado: flechas, Enter, F, S y P.</p>
+</section>
+
+<dialog id="pausa">
+  <h2>En pausa</h2>
+  <button class="primario" data-a="seguir">Continuar</button>
+  <button data-a="reiniciar">Reiniciar</button>
+  <button data-a="ajustes">Colores y sonido</button>
+  <button data-a="salir">Volver al inicio</button>
+</dialog>
+
+<dialog id="ajustes">
+  <h2>Colores y sonido</h2>
+  <div class="temas">
+    <button data-tema="oceano">Océano</button>
+    <button data-tema="coral">Coral</button>
+    <button data-tema="alga">Alga</button>
+    <button data-tema="perla">Perla</button>
+  </div>
+  <label>Casilla cerrada<input type="color" data-color="tapa"></label>
+  <label>Casilla abierta<input type="color" data-color="abierta"></label>
+  <label>Fondo<input type="color" data-color="fondo"></label>
+  <label>Acento<input type="color" data-color="acento"></label>
+  <label>Sonido<input type="checkbox" id="sonido"></label>
+  <button class="primario" data-a="cerrar">Listo</button>
+</dialog>
+
+<dialog id="info">
+  <h2 id="titulo"></h2>
+  <div id="texto"></div>
+  <button class="primario" data-a="reiniciar" id="otra">Jugar otra vez</button>
+  <button data-a="cerrar">Cerrar</button>
+  <button data-a="salir">Volver al inicio</button>
+</dialog>
+<script src="js/juego.js"></script>
+</body>
+</html>
