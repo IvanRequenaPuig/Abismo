@@ -61,4 +61,4 @@ En el repositorio: **Settings → Pages → Deploy from a branch → main / (roo
 
 ## 👤 Autor
 
-**Tu nombre** · [GitHub](https://github.com/tu-usuario)
+**Ivan Requena Puig** · [GitHub](https://github.com/tu-usuario)
